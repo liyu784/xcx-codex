@@ -99,3 +99,15 @@
 - 推送结果：远程 `main` 已从 `eb0170c` 更新至 `4d69409`。
 - 部署待办：必须重新部署 `submitOrder`、`getMyOrders` 和 `getOrderDetail`，并在真实云端重试验证。
 - 验证边界：当前结果只证明本地模拟回归通过，未声称修复后的真实云端已验证。
+
+## 2026-12-01：统一处理 tcbContext 与 userInfo
+
+- 真实问题：首次 tcbContext 修复部署后，项目所有者再次云端下单，出现 `INVALID_PARAMS：不支持的参数：userInfo`，确认平台事件还包含 userInfo。
+- 统一修复：在订单公共模块 `getBusinessEvent` 中集中定义 `PLATFORM_EVENT_FIELDS=['tcbContext','userInfo']`，仅删除这两个明确字段，三个接口继续复用同一入口逻辑。
+- 安全边界：不读取或信任 userInfo 中的 openId、nickName、角色或金额；身份仍只来自 cloud.getWXContext().OPENID，其他未知业务字段和 items 内价格继续拒绝。
+- 回归测试：新增 3 项，合计 65 项通过；覆盖两个字段同时注入、伪造 userInfo、重复下单、跨顾客 token、订单越权、金额篡改和未知字段。
+- 语法检查：全项目 84 个 JavaScript 文件通过 `node --check`。
+- 范围控制：前端 payload、数据库结构均未改变，未进入阶段 4。
+- 待部署：`submitOrder`、`getMyOrders`、`getOrderDetail` 全部需要重新部署。
+- 未验证：统一修复后的真实云端调用尚未执行，不标记为云端验证通过。
+- Git：提交信息使用“fix: 统一剥离云函数平台附加事件字段”，完成后普通推送。
