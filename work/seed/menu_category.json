@@ -1,0 +1,4 @@
+{"_id":"category-main","name":"招牌主食","sort":1,"enabled":true,"createdAt":1796083200000,"updatedAt":1796083200000}
+{"_id":"category-drink","name":"饮品","sort":2,"enabled":true,"createdAt":1796083200000,"updatedAt":1796083200000}
+{"_id":"category-hidden","name":"停用分类","sort":3,"enabled":false,"createdAt":1796083200000,"updatedAt":1796083200000}
+

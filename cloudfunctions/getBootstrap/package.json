@@ -1,0 +1,11 @@
+{
+  "name": "get-bootstrap",
+  "version": "1.0.0",
+  "private": true,
+  "description": "读取门店配置、启用分类和启用菜品",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}
+

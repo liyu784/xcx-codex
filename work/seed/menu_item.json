@@ -1,0 +1,5 @@
+{"_id":"item-rice","categoryId":"category-main","name":"招牌卤肉饭","description":"卤肉、时蔬和米饭","price":2800,"soldOut":false,"enabled":true,"sort":1,"createdAt":1796083200000,"updatedAt":1796083200000}
+{"_id":"item-noodle","categoryId":"category-main","name":"牛肉拌面","description":"当日已售罄的测试菜品","price":3200,"soldOut":true,"enabled":true,"sort":2,"createdAt":1796083200000,"updatedAt":1796083200000}
+{"_id":"item-tea","categoryId":"category-drink","name":"柠檬茶","description":"冷饮","price":1800,"soldOut":false,"enabled":true,"sort":1,"createdAt":1796083200000,"updatedAt":1796083200000}
+{"_id":"item-hidden","categoryId":"category-hidden","name":"下架测试菜品","description":"不应由菜单接口返回","price":1000,"soldOut":false,"enabled":false,"sort":1,"createdAt":1796083200000,"updatedAt":1796083200000}
+

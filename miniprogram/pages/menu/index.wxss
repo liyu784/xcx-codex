@@ -1,0 +1,12 @@
+.initial-page {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  min-height: 60vh;
+}
+
+.initial-title {
+  font-size: 36rpx;
+  font-weight: 600;
+}
+

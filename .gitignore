@@ -1,0 +1,40 @@
+node_modules/
+**/node_modules/
+
+# 本地环境与真实凭据
+.env
+.env.*
+!.env.example
+auth.json
+**/auth.json
+credentials.json
+**/credentials.json
+service-account*.json
+**/service-account*.json
+*.pem
+*.key
+*.p12
+*.pfx
+project.private.config.json
+
+# 日志、缓存和临时产物
+*.log
+*.db
+*.sqlite
+*.sqlite3
+__pycache__/
+build/
+_tmp_*/
+sessions/
+**/sessions/
+*.tmp
+*.temp
+*.bak
+~$*
+
+# 操作系统文件
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
