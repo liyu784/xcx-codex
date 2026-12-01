@@ -8,6 +8,7 @@ const {
   validate
 } = require('./shared');
 const { toOrderDetail } = require('./order-shared/order-view');
+const { getBusinessEvent } = require('./order-shared/event');
 
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV });
 const db = cloud.database();
@@ -16,12 +17,13 @@ exports.main = async (event) => {
   let orderId = '';
   try {
     const openId = getOpenId(cloud);
-    validate.assertObject(event || {});
-    const invalidField = Object.keys(event || {}).find((key) => key !== 'orderId');
+    const businessEvent = getBusinessEvent(event);
+    validate.assertObject(businessEvent || {});
+    const invalidField = Object.keys(businessEvent || {}).find((key) => key !== 'orderId');
     if (invalidField) {
       throw new BusinessError('INVALID_PARAMS', `不支持的参数：${invalidField}`);
     }
-    orderId = validate.assertNonEmptyString(event.orderId, '订单 ID', 64);
+    orderId = validate.assertNonEmptyString(businessEvent.orderId, '订单 ID', 64);
 
     let result;
     try {

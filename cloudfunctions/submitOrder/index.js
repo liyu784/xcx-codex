@@ -7,6 +7,7 @@ const {
   money
 } = require('./shared');
 const { toSubmitResult } = require('./order-shared/order-view');
+const { getBusinessEvent } = require('./order-shared/event');
 const { normalizePayload } = require('./validation');
 const {
   getOrderId,
@@ -110,7 +111,8 @@ exports.main = async (event) => {
   let orderId = '';
   try {
     const openId = getOpenId(cloud);
-    const payload = normalizePayload(event || {});
+    const businessEvent = getBusinessEvent(event);
+    const payload = normalizePayload(businessEvent || {});
     orderId = getOrderId(payload.clientToken);
 
     const existing = await findIdempotentOrder(db, payload.clientToken, openId);

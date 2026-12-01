@@ -8,6 +8,7 @@ const {
 } = require('./shared');
 const { toOrderSummary } = require('./order-shared/order-view');
 const { encodeCursor, decodeCursor } = require('./order-shared/cursor');
+const { getBusinessEvent } = require('./order-shared/event');
 
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV });
 const db = cloud.database();
@@ -23,8 +24,9 @@ function validateEvent(event) {
 exports.main = async (event) => {
   try {
     const openId = getOpenId(cloud);
-    validateEvent(event || {});
-    const { cursor, limit } = validate.parsePagination(event || {}, {
+    const businessEvent = getBusinessEvent(event);
+    validateEvent(businessEvent || {});
+    const { cursor, limit } = validate.parsePagination(businessEvent || {}, {
       defaultLimit: 20,
       maxLimit: 50
     });
