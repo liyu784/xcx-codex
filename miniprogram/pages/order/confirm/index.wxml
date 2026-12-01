@@ -126,16 +126,17 @@
       </view>
     </view>
 
-    <view class="stage-note">当前仅核对订单信息，不会生成订单。</view>
+    <view wx:if="{{submitError}}" class="submit-error">{{submitError}}，可核对后重试。</view>
+    <view wx:else class="stage-note">付款方式：门店线下扫码付款</view>
 
     <view class="confirm-bar">
       <view class="amount-summary">
         <text class="amount-label">有效菜品合计</text>
         <text class="amount-value">¥{{totalAmountText}}</text>
       </view>
-      <button class="submit-command" disabled>
-        <text>提交订单</text>
-        <text class="submit-stage">待阶段3接入</text>
+      <button class="submit-command" loading="{{submitting}}" disabled="{{submitting}}" bindtap="onSubmitOrder">
+        <text>{{submitting ? '提交中' : '提交订单'}}</text>
+        <text class="submit-stage">线下付款</text>
       </button>
     </view>
   </block>

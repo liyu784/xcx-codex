@@ -24,6 +24,13 @@
   min-width: 0;
 }
 
+.store-actions {
+  align-items: center;
+  display: flex;
+  flex-shrink: 0;
+  gap: 12rpx;
+}
+
 .store-status {
   border: 1rpx solid currentColor;
   border-radius: 8rpx;
@@ -39,6 +46,19 @@
 
 .status-closed {
   color: #f2aaa0;
+}
+
+.order-entry {
+  background: transparent;
+  border: 1rpx solid #747d77;
+  border-radius: 8rpx;
+  color: #ffffff;
+  flex-shrink: 0;
+  font-size: 12px;
+  height: 52rpx;
+  line-height: 50rpx;
+  margin: 0;
+  padding: 0 12rpx;
 }
 
 .store-notice {

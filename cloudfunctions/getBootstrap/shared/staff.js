@@ -22,4 +22,3 @@ async function requireStaff(cloud, db) {
 module.exports = {
   requireStaff
 };
-

@@ -11,4 +11,3 @@ function getOpenId(cloud) {
 module.exports = {
   getOpenId
 };
-

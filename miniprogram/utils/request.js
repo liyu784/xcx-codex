@@ -46,6 +46,21 @@ function getBootstrap() {
   return callFunction('getBootstrap', {});
 }
 
+function submitOrder(payload) {
+  return callFunction('submitOrder', payload);
+}
+
+function getMyOrders(params = {}) {
+  return callFunction('getMyOrders', {
+    cursor: params.cursor || null,
+    limit: params.limit || 20
+  });
+}
+
+function getOrderDetail(orderId) {
+  return callFunction('getOrderDetail', { orderId });
+}
+
 function getErrorMessage(error, fallback = '操作未完成，请稍后重试') {
   return error && typeof error.message === 'string' && error.message
     ? error.message
@@ -55,5 +70,8 @@ function getErrorMessage(error, fallback = '操作未完成，请稍后重试') 
 module.exports = {
   callFunction,
   getBootstrap,
+  submitOrder,
+  getMyOrders,
+  getOrderDetail,
   getErrorMessage
 };

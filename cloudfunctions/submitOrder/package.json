@@ -1,0 +1,10 @@
+{
+  "name": "submit-order",
+  "version": "1.0.0",
+  "private": true,
+  "description": "服务端计价并幂等创建顾客订单",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

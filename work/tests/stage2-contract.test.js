@@ -9,10 +9,16 @@ function read(relativePath) {
   return fs.readFileSync(path.join(projectRoot, relativePath), 'utf8');
 }
 
-test('阶段 2 只注册菜单和确认订单页面', () => {
+test('顾客页面注册完整且不包含店员页面', () => {
   const app = JSON.parse(read('miniprogram/app.json'));
-  assert.deepEqual(app.pages, ['pages/menu/index', 'pages/order/confirm/index']);
+  assert.deepEqual(app.pages, [
+    'pages/menu/index',
+    'pages/order/confirm/index',
+    'pages/order/list/index',
+    'pages/order/detail/index'
+  ]);
   assert.equal(app.usingComponents, undefined);
+  assert.ok(app.pages.every((page) => !page.includes('/staff/')));
 });
 
 test('页面具备加载失败、空数据和图片失败占位', () => {
@@ -26,18 +32,19 @@ test('页面具备加载失败、空数据和图片失败占位', () => {
   assert.match(read('miniprogram/pages/order/confirm/index.wxml'), /购物车为空/);
 });
 
-test('确认页限制备注并明确禁用阶段 3 提交能力', () => {
+test('确认页保留 100 字备注并提供防连点提交能力', () => {
   const wxml = read('miniprogram/pages/order/confirm/index.wxml');
   const js = read('miniprogram/pages/order/confirm/index.js');
   assert.match(wxml, /maxlength="100"/);
-  assert.match(wxml, /class="submit-command" disabled/);
-  assert.match(wxml, /待阶段3接入/);
-  assert.match(wxml, /不会生成订单/);
-  assert.doesNotMatch(wxml, /bindtap="[^"]*[Ss]ubmit/);
-  assert.doesNotMatch(js, /submitOrder|下单成功/);
+  assert.match(wxml, /loading="{{submitting}}"/);
+  assert.match(wxml, /disabled="{{submitting}}"/);
+  assert.match(wxml, /bindtap="onSubmitOrder"/);
+  assert.doesNotMatch(wxml, /待阶段3接入/);
+  assert.match(js, /async onSubmitOrder\(\)/);
+  assert.match(js, /clientToken: this\.ensureClientToken\(\)/);
 });
 
-test('前端不直连数据库且不存在下单或其他业务云函数调用', () => {
+test('前端不直连数据库且仅调用本阶段顾客云函数', () => {
   const sourceFiles = [];
   function collect(dir) {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -51,9 +58,9 @@ test('前端不直连数据库且不存在下单或其他业务云函数调用',
   for (const file of sourceFiles) {
     const source = fs.readFileSync(file, 'utf8');
     assert.doesNotMatch(source, /wx\.cloud\.database/);
-    assert.doesNotMatch(source, /submitOrder|listStoreOrders|updateOrderStatus/);
+    assert.doesNotMatch(source, /listStoreOrders|updateOrderStatus|updatePaymentStatus/);
   }
   const requestSource = read('miniprogram/utils/request.js');
   const calledNames = [...requestSource.matchAll(/callFunction\('([^']+)'/g)].map((match) => match[1]);
-  assert.deepEqual(calledNames, ['getBootstrap']);
+  assert.deepEqual(calledNames, ['getBootstrap', 'submitOrder', 'getMyOrders', 'getOrderDetail']);
 });

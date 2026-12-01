@@ -1,0 +1,59 @@
+<view class="detail-page">
+  <view wx:if="{{loading && !order}}" class="state-page">
+    <text class="state-title">正在加载订单</text>
+    <text class="state-description">请稍候</text>
+  </view>
+
+  <view wx:elif="{{!order}}" class="state-page">
+    <text class="state-title">订单详情加载失败</text>
+    <text class="state-description">{{loadError}}</text>
+    <button class="primary-command state-command" bindtap="onRetry">重新加载</button>
+  </view>
+
+  <block wx:else>
+    <view class="detail-header">
+      <view class="detail-heading">
+        <text class="detail-title">订单 {{order.orderNo}}</text>
+        <text class="detail-status status-{{order.orderStatus}}">{{order.orderStatusText}}</text>
+      </view>
+      <view class="detail-meta">
+        <text>桌号 {{order.tableNo}}</text>
+        <text>{{order.createdAtText}}</text>
+      </view>
+      <view wx:if="{{pollError}}" class="poll-error">{{pollError}}</view>
+    </view>
+
+    <view class="detail-section">
+      <view class="section-title">菜品明细</view>
+      <view wx:for="{{order.items}}" wx:key="menuItemId" class="snapshot-item">
+        <view class="snapshot-main">
+          <text class="snapshot-name">{{item.name}}</text>
+          <text class="snapshot-price">¥{{item.priceText}} × {{item.quantity}}</text>
+        </view>
+        <text class="snapshot-subtotal">¥{{item.subtotalText}}</text>
+      </view>
+      <view class="remark-row">
+        <text class="row-label">整单备注</text>
+        <text class="row-value">{{order.remark || '无'}}</text>
+      </view>
+      <view wx:if="{{order.cancelReason}}" class="remark-row">
+        <text class="row-label">取消原因</text>
+        <text class="row-value">{{order.cancelReason}}</text>
+      </view>
+    </view>
+
+    <view class="detail-section payment-section">
+      <view class="payment-row">
+        <text class="row-label">应付金额</text>
+        <text class="payment-amount">¥{{order.totalAmountText}}</text>
+      </view>
+      <view class="payment-row">
+        <text class="row-label">线下付款状态</text>
+        <text class="payment-status {{order.isPaid ? 'paid' : 'unpaid'}}">{{order.payStatusText}}</text>
+      </view>
+      <view class="payment-hint">
+        {{order.isPaid ? '门店已确认线下付款' : '请按订单金额在门店线下扫码付款'}}
+      </view>
+    </view>
+  </block>
+</view>

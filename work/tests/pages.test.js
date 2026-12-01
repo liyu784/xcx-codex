@@ -44,12 +44,13 @@ function createPageInstance(definition) {
   return page;
 }
 
-function mockWx(t, bootstrap, initialCart = {}) {
+function mockWx(t, bootstrap, initialCart = {}, callHandler) {
   const originalWx = global.wx;
   const originalGetCurrentPages = global.getCurrentPages;
   const storage = { [cartStore.CART_STORAGE_KEY]: initialCart };
   const calls = [];
   const toasts = [];
+  const navigations = [];
   global.wx = {
     getStorageSync: (key) => storage[key],
     setStorageSync: (key, value) => { storage[key] = JSON.parse(JSON.stringify(value)); },
@@ -57,22 +58,24 @@ function mockWx(t, bootstrap, initialCart = {}) {
     cloud: {
       callFunction: (options) => {
         calls.push(options);
+        if (callHandler) return callHandler(options, bootstrap);
         return Promise.resolve({ result: { code: 'OK', message: '成功', data: bootstrap } });
       }
     },
     setNavigationBarTitle() {},
     stopPullDownRefresh() {},
     showToast: (options) => toasts.push(options),
-    navigateTo() {},
-    navigateBack() {},
-    reLaunch() {}
+    navigateTo: (options) => navigations.push({ type: 'navigateTo', options }),
+    navigateBack: (options) => navigations.push({ type: 'navigateBack', options }),
+    redirectTo: (options) => navigations.push({ type: 'redirectTo', options }),
+    reLaunch: (options) => navigations.push({ type: 'reLaunch', options })
   };
   global.getCurrentPages = () => [{}];
   t.after(() => {
     global.wx = originalWx;
     global.getCurrentPages = originalGetCurrentPages;
   });
-  return { storage, calls, toasts };
+  return { storage, calls, toasts, navigations };
 }
 
 function tap(id) {
@@ -162,5 +165,5 @@ test('确认页接口失败显示真实提示，不伪造订单结果', async (t
   await page.loadConfirmation();
   assert.equal(page.data.hasData, false);
   assert.equal(page.data.loadError, '门店尚未初始化');
-  assert.equal(definition.onSubmitOrder, undefined);
+  assert.equal(typeof definition.onSubmitOrder, 'function');
 });

@@ -123,5 +123,9 @@ Page({
       return;
     }
     wx.navigateTo({ url: '/pages/order/confirm/index' });
+  },
+
+  onOpenOrders() {
+    wx.navigateTo({ url: '/pages/order/list/index' });
   }
 });

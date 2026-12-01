@@ -14,9 +14,12 @@
     <view class="store-header">
       <view class="store-heading">
         <text class="store-name">{{store.storeName}}</text>
-        <text class="store-status {{store.isOpen ? 'status-open' : 'status-closed'}}">
-          {{store.isOpen ? '营业中' : '已打烊'}}
-        </text>
+        <view class="store-actions">
+          <text class="store-status {{store.isOpen ? 'status-open' : 'status-closed'}}">
+            {{store.isOpen ? '营业中' : '已打烊'}}
+          </text>
+          <button class="order-entry" bindtap="onOpenOrders">我的订单</button>
+        </view>
       </view>
       <text wx:if="{{store.notice}}" class="store-notice">{{store.notice}}</text>
     </view>

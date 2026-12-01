@@ -1,0 +1,161 @@
+.orders-page {
+  min-height: 100vh;
+  padding: 20rpx 24rpx 48rpx;
+}
+
+.order-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.order-card {
+  background: #ffffff;
+  border: 1rpx solid #e7eae8;
+  border-radius: 12rpx;
+  padding: 26rpx;
+}
+
+.order-heading {
+  align-items: flex-start;
+  display: flex;
+  gap: 20rpx;
+  justify-content: space-between;
+}
+
+.order-number {
+  color: #252a27;
+  flex: 1;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.order-status {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-PENDING {
+  color: #b44b32;
+}
+
+.status-PREPARING {
+  color: #986617;
+}
+
+.status-READY {
+  color: #237a57;
+}
+
+.status-COMPLETED,
+.status-CANCELLED {
+  color: #747c77;
+}
+
+.order-time {
+  color: #828985;
+  display: block;
+  font-size: 12px;
+  margin-top: 12rpx;
+}
+
+.order-info {
+  color: #545c57;
+  display: flex;
+  font-size: 13px;
+  justify-content: space-between;
+  margin-top: 24rpx;
+}
+
+.order-footer {
+  align-items: flex-end;
+  border-top: 1rpx solid #eef0ee;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 22rpx;
+  padding-top: 20rpx;
+}
+
+.pay-status {
+  font-size: 12px;
+}
+
+.unpaid {
+  color: #a43d2d;
+}
+
+.paid {
+  color: #237a57;
+}
+
+.order-amount {
+  color: #c53f2a;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.load-more-command,
+.retry-command {
+  background: #ffffff;
+  border: 1rpx solid #d9deda;
+  border-radius: 10rpx;
+  color: #4d5550;
+  display: flex;
+  font-size: 13px;
+  height: 76rpx;
+  justify-content: center;
+  line-height: 74rpx;
+  margin: 28rpx auto 0;
+  width: 240rpx;
+}
+
+.load-more-error {
+  align-items: center;
+  color: #a43d2d;
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+  line-height: 1.5;
+  margin-top: 24rpx;
+}
+
+.retry-command {
+  margin-top: 16rpx;
+}
+
+.list-end {
+  color: #8a918d;
+  font-size: 12px;
+  padding: 32rpx 0;
+  text-align: center;
+}
+
+.state-page {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  padding: 220rpx 48rpx 80rpx;
+  text-align: center;
+}
+
+.state-title {
+  color: #303633;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.state-description {
+  color: #7a817d;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 16rpx;
+}
+
+.state-command {
+  margin-top: 36rpx;
+  min-width: 220rpx;
+}

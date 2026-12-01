@@ -15,7 +15,7 @@ test('项目目录和页面配置文件完整', () => {
 
   assert.equal(project.miniprogramRoot, 'miniprogram/');
   assert.equal(project.cloudfunctionRoot, 'cloudfunctions/');
-  assert.equal(project.appid, 'touristappid');
+  assert.match(project.appid, /^wx[0-9a-f]{16}$/);
   assert.ok(app.pages.length > 0);
 
   for (const page of app.pages) {
@@ -25,11 +25,11 @@ test('项目目录和页面配置文件完整', () => {
   }
 });
 
-test('云环境只有单一配置来源且未伪造真实环境 ID', () => {
+test('真实云环境只有单一配置来源且项目配置保持有效', () => {
   const cloudConfig = require('../../miniprogram/config/cloud');
   const appSource = fs.readFileSync(path.join(projectRoot, 'miniprogram/app.js'), 'utf8');
 
-  assert.equal(cloudConfig.env, '');
+  assert.ok(typeof cloudConfig.env === 'string' && cloudConfig.env.trim().length > 0);
   assert.match(appSource, /require\('\.\/config\/cloud'\)/);
   assert.match(appSource, /wx\.cloud\.init\(options\)/);
 });
@@ -99,4 +99,3 @@ test('测试种子数据包含核心菜单边界且金额为整数分', () => {
     assert.ok(Number.isSafeInteger(item.updatedAt));
   }
 });
-

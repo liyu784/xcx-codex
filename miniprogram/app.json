@@ -1,7 +1,9 @@
 {
   "pages": [
     "pages/menu/index",
-    "pages/order/confirm/index"
+    "pages/order/confirm/index",
+    "pages/order/list/index",
+    "pages/order/detail/index"
   ],
   "window": {
     "navigationBarTitleText": "微信点单",

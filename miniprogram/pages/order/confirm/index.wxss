@@ -323,6 +323,14 @@
   text-align: center;
 }
 
+.submit-error {
+  color: #a43d2d;
+  font-size: 12px;
+  line-height: 1.5;
+  padding: 24rpx 28rpx;
+  text-align: center;
+}
+
 .confirm-bar {
   align-items: center;
   background: #ffffff;
@@ -357,7 +365,7 @@
 
 .submit-command {
   align-items: center;
-  background: #d4d7d5;
+  background: #d84a32;
   border-radius: 12rpx;
   color: #ffffff;
   display: flex;
@@ -373,7 +381,7 @@
 }
 
 .submit-command[disabled] {
-  background: #d4d7d5;
+  background: #b9bfbb;
   color: #ffffff;
 }
 

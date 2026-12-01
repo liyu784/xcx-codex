@@ -1,0 +1,194 @@
+.detail-page {
+  min-height: 100vh;
+  padding-bottom: 48rpx;
+}
+
+.detail-header,
+.detail-section {
+  background: #ffffff;
+  padding: 30rpx 28rpx;
+}
+
+.detail-section {
+  margin-top: 16rpx;
+}
+
+.detail-heading {
+  align-items: flex-start;
+  display: flex;
+  gap: 20rpx;
+  justify-content: space-between;
+}
+
+.detail-title {
+  flex: 1;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.detail-status {
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.status-PENDING {
+  color: #b44b32;
+}
+
+.status-PREPARING {
+  color: #986617;
+}
+
+.status-READY {
+  color: #237a57;
+}
+
+.status-COMPLETED,
+.status-CANCELLED {
+  color: #747c77;
+}
+
+.detail-meta {
+  color: #747c77;
+  display: flex;
+  font-size: 12px;
+  justify-content: space-between;
+  margin-top: 20rpx;
+}
+
+.poll-error {
+  color: #a43d2d;
+  font-size: 12px;
+  margin-top: 16rpx;
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.snapshot-item {
+  align-items: flex-start;
+  border-bottom: 1rpx solid #eceeed;
+  display: flex;
+  gap: 20rpx;
+  justify-content: space-between;
+  padding: 26rpx 0;
+}
+
+.snapshot-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.snapshot-name {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.snapshot-price {
+  color: #7a817d;
+  font-size: 12px;
+  margin-top: 8rpx;
+}
+
+.snapshot-subtotal {
+  color: #303633;
+  flex-shrink: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.remark-row,
+.payment-row {
+  align-items: flex-start;
+  display: flex;
+  gap: 24rpx;
+  justify-content: space-between;
+  padding-top: 26rpx;
+}
+
+.row-label {
+  color: #747c77;
+  flex-shrink: 0;
+  font-size: 13px;
+}
+
+.row-value {
+  flex: 1;
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.payment-section {
+  padding-bottom: 36rpx;
+}
+
+.payment-row:first-child {
+  padding-top: 0;
+}
+
+.payment-amount {
+  color: #c53f2a;
+  font-size: 23px;
+  font-weight: 600;
+}
+
+.payment-status {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.unpaid {
+  color: #a43d2d;
+}
+
+.paid {
+  color: #237a57;
+}
+
+.payment-hint {
+  background: #f4f6f4;
+  border-radius: 8rpx;
+  color: #5c6560;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 26rpx;
+  padding: 18rpx;
+  text-align: center;
+}
+
+.state-page {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  padding: 220rpx 48rpx 80rpx;
+  text-align: center;
+}
+
+.state-title {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.state-description {
+  color: #7a817d;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 16rpx;
+}
+
+.state-command {
+  margin-top: 36rpx;
+  min-width: 220rpx;
+}

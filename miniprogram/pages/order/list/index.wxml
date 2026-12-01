@@ -1,0 +1,57 @@
+<view class="orders-page">
+  <view wx:if="{{loading && items.length === 0}}" class="state-page">
+    <text class="state-title">正在加载订单</text>
+    <text class="state-description">请稍候</text>
+  </view>
+
+  <view wx:elif="{{loadError && items.length === 0}}" class="state-page">
+    <text class="state-title">订单加载失败</text>
+    <text class="state-description">{{loadError}}</text>
+    <button class="primary-command state-command" bindtap="refreshOrders">重新加载</button>
+  </view>
+
+  <view wx:elif="{{items.length === 0}}" class="state-page">
+    <text class="state-title">暂无订单</text>
+    <text class="state-description">选择菜品后即可提交第一张订单</text>
+    <button class="primary-command state-command" bindtap="onBackMenu">去点菜</button>
+  </view>
+
+  <block wx:else>
+    <view class="order-list">
+      <view
+        wx:for="{{items}}"
+        wx:key="orderId"
+        class="order-card"
+        data-id="{{item.orderId}}"
+        bindtap="onOpenDetail"
+      >
+        <view class="order-heading">
+          <text class="order-number">{{item.orderNo}}</text>
+          <text class="order-status status-{{item.orderStatus}}">{{item.orderStatusText}}</text>
+        </view>
+        <text class="order-time">{{item.createdAtText}}</text>
+        <view class="order-info">
+          <text>桌号 {{item.tableNo}}</text>
+          <text>共 {{item.totalQuantity}} 件</text>
+        </view>
+        <view class="order-footer">
+          <text class="pay-status {{item.isPaid ? 'paid' : 'unpaid'}}">{{item.payStatusText}}</text>
+          <text class="order-amount">¥{{item.totalAmountText}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{loadMoreError}}" class="load-more-error">
+      <text>{{loadMoreError}}</text>
+      <button class="retry-command" bindtap="loadMore">重试</button>
+    </view>
+    <button
+      wx:elif="{{hasMore}}"
+      class="load-more-command"
+      loading="{{loadingMore}}"
+      disabled="{{loadingMore}}"
+      bindtap="loadMore"
+    >{{loadingMore ? '加载中' : '加载更多'}}</button>
+    <view wx:else class="list-end">已加载全部订单</view>
+  </block>
+</view>
