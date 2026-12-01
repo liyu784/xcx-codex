@@ -1,18 +1,20 @@
 # 微信点单小程序
 
-基于微信原生小程序和微信云开发的单门店点单系统。当前交付范围严格限定为任务书的阶段 0、阶段 1，不包含下单、支付、订单或店员页面。
+基于微信原生小程序和微信云开发的单门店点单系统。当前交付范围为任务书的阶段 0 至阶段 2，不包含提交订单、订单列表、支付或店员页面。
 
 ## 当前状态
 
 - 已完成最小小程序骨架、云开发单一配置入口和数据库设计。
 - 已完成云函数公共返回、异常处理、OPENID 获取、店员鉴权、金额及分页校验。
-- 已完成 `getBootstrap` 云函数及本地模拟测试。
-- 正式 AppID、云环境、数据库、部署、开发者工具和真机验证待项目所有者执行。
+- `getBootstrap` 已部署，阶段 0/1 云端基础验证已由项目所有者确认通过。
+- 已完成顾客菜单、分类、本地购物车、确认订单页及最新价格核对。
+- 提交订单按钮仅显示“待阶段3接入”，不会创建订单。
+- 阶段 2 的开发者工具页面和真机交互仍待人工验证。
 
 ## 目录指南
 
 ```text
-miniprogram/                 小程序代码与云环境配置
+miniprogram/                 小程序页面、工具与云环境配置
 cloudfunctions/_shared/      云函数公共模块的唯一维护源
 cloudfunctions/getBootstrap/ 可独立上传的菜单初始化云函数
 docs/                       数据库、接口、部署和测试文档
@@ -36,8 +38,8 @@ node work/sync-shared.js
 需要 Node.js 18 或更高版本，无需安装第三方测试框架：
 
 ```powershell
-node --test work/tests/shared.test.js work/tests/bootstrap.test.js work/tests/project.test.js
+$tests = Get-ChildItem -LiteralPath 'work/tests' -Filter '*.test.js' | ForEach-Object { $_.FullName }
+node --test $tests
 ```
 
-首次导入和云端操作见 [部署说明](docs/部署说明.md)，接口约定见 [接口清单](docs/接口清单.md)。
-
+首次导入和云端操作见 [部署说明](docs/部署说明.md)，阶段 2 页面验收见 [阶段2验证说明](docs/阶段2验证说明.md)，接口约定见 [接口清单](docs/接口清单.md)。

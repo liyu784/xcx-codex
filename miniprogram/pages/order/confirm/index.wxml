@@ -1,0 +1,142 @@
+<view class="confirm-page">
+  <view wx:if="{{loading && !hasData}}" class="state-page">
+    <text class="state-title">正在核对菜品</text>
+    <text class="state-description">获取最新价格和供应状态</text>
+  </view>
+
+  <view wx:elif="{{!hasData}}" class="state-page">
+    <text class="state-title">订单信息核对失败</text>
+    <text class="state-description">{{loadError}}</text>
+    <button class="primary-command state-command" bindtap="loadConfirmation">重新核对</button>
+  </view>
+
+  <view wx:elif="{{items.length === 0}}" class="state-page">
+    <text class="state-title">购物车为空</text>
+    <text class="state-description">返回菜单选择菜品</text>
+    <button class="primary-command state-command" bindtap="onBackMenu">返回菜单</button>
+  </view>
+
+  <block wx:else>
+    <view class="store-strip">
+      <text class="store-name">{{store.storeName}}</text>
+      <text class="store-status {{store.isOpen ? '' : 'status-closed'}}">
+        {{store.isOpen ? '营业中' : '已打烊'}}
+      </text>
+    </view>
+    <view wx:if="{{!store.isOpen}}" class="closed-notice">门店当前打烊，暂不可下单</view>
+
+    <view class="order-section">
+      <view class="section-heading">
+        <text class="section-title">菜品明细</text>
+        <text class="section-meta">共 {{totalQuantity}} 件</text>
+      </view>
+      <view class="check-status">{{checkMessage}}</view>
+      <view wx:if="{{unavailableCount > 0}}" class="unavailable-notice">
+        {{unavailableCount}} 项菜品已失效，请调整后重新核对；合计不含失效菜品。
+      </view>
+
+      <view
+        wx:for="{{items}}"
+        wx:key="menuItemId"
+        class="confirm-item {{item.unavailable ? 'item-unavailable' : ''}}"
+      >
+        <view class="confirm-image-wrap">
+          <image
+            wx:if="{{item.imageFileId && !item.imageFailed}}"
+            class="confirm-image"
+            src="{{item.imageFileId}}"
+            mode="aspectFill"
+            data-id="{{item._id}}"
+            binderror="onImageError"
+          />
+          <view wx:else class="image-placeholder">暂无图片</view>
+        </view>
+
+        <view class="confirm-item-content">
+          <view class="item-heading">
+            <text class="item-name">{{item.name}}</text>
+            <text wx:if="{{item.statusText}}" class="item-status">{{item.statusText}}</text>
+          </view>
+          <text wx:if="{{item.description}}" class="item-description">{{item.description}}</text>
+          <text wx:if="{{!item.missing}}" class="item-unit-price">¥{{item.priceText}} / 份</text>
+          <text wx:else class="item-unit-price">价格不可用</text>
+
+          <view class="item-footer">
+            <text class="item-subtotal">小计 {{item.subtotalText === '--' ? '--' : '¥' + item.subtotalText}}</text>
+            <button
+              wx:if="{{item.missing}}"
+              class="remove-command"
+              data-id="{{item._id}}"
+              bindtap="onRemoveItem"
+            >移除</button>
+            <view wx:else class="quantity-control">
+              <button
+                class="quantity-button quantity-minus"
+                aria-label="减少 {{item.name}}"
+                data-id="{{item._id}}"
+                bindtap="onDecrease"
+              >−</button>
+              <text class="quantity-value">{{item.quantity}}</text>
+              <button
+                class="quantity-button quantity-plus"
+                aria-label="增加 {{item.name}}"
+                disabled="{{item.soldOut}}"
+                data-id="{{item._id}}"
+                bindtap="onIncrease"
+              >+</button>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="order-section form-section">
+      <view class="section-heading">
+        <text class="section-title">用餐信息</text>
+      </view>
+      <view class="table-row">
+        <text class="field-label">桌号</text>
+        <picker
+          class="table-picker"
+          mode="selector"
+          range="{{tableOptions}}"
+          value="{{tableIndex}}"
+          disabled="{{tableOptions.length === 0}}"
+          bindchange="onTableChange"
+        >
+          <view class="picker-value {{tableNo ? '' : 'picker-placeholder'}}">
+            {{tableNo || (tableOptions.length > 0 ? '请选择桌号' : '门店暂未配置桌号')}}
+          </view>
+        </picker>
+      </view>
+      <view class="remark-field">
+        <view class="remark-heading">
+          <text class="field-label">整单备注</text>
+          <text class="remark-count">{{remarkLength}}/100</text>
+        </view>
+        <textarea
+          class="remark-input"
+          value="{{remark}}"
+          maxlength="100"
+          placeholder="口味、忌口等要求"
+          placeholder-class="textarea-placeholder"
+          show-confirm-bar="{{false}}"
+          bindinput="onRemarkInput"
+        />
+      </view>
+    </view>
+
+    <view class="stage-note">当前仅核对订单信息，不会生成订单。</view>
+
+    <view class="confirm-bar">
+      <view class="amount-summary">
+        <text class="amount-label">有效菜品合计</text>
+        <text class="amount-value">¥{{totalAmountText}}</text>
+      </view>
+      <button class="submit-command" disabled>
+        <text>提交订单</text>
+        <text class="submit-stage">待阶段3接入</text>
+      </button>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,411 @@
+.confirm-page {
+  min-height: 100vh;
+  padding-bottom: 170rpx;
+}
+
+.store-strip {
+  align-items: center;
+  background: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  padding: 30rpx 28rpx;
+}
+
+.store-name {
+  flex: 1;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-right: 20rpx;
+  min-width: 0;
+}
+
+.store-status {
+  color: #237a57;
+  flex-shrink: 0;
+  font-size: 12px;
+}
+
+.status-closed {
+  color: #b44332;
+}
+
+.closed-notice {
+  background: #fff0ec;
+  color: #9e3626;
+  font-size: 13px;
+  padding: 18rpx 28rpx;
+}
+
+.order-section {
+  background: #ffffff;
+  margin-top: 16rpx;
+  padding: 28rpx;
+}
+
+.section-heading {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.section-title {
+  color: #252a27;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.section-meta {
+  color: #7c847f;
+  font-size: 12px;
+}
+
+.check-status {
+  color: #237a57;
+  font-size: 12px;
+  line-height: 1.5;
+  margin-top: 12rpx;
+}
+
+.unavailable-notice {
+  background: #fff0ec;
+  border-radius: 8rpx;
+  color: #9e3626;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 20rpx;
+  padding: 16rpx;
+}
+
+.confirm-item {
+  border-bottom: 1rpx solid #eceeed;
+  display: flex;
+  padding: 28rpx 0;
+}
+
+.confirm-item:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.confirm-image-wrap {
+  background: #eef0ed;
+  border-radius: 12rpx;
+  flex: 0 0 128rpx;
+  height: 128rpx;
+  overflow: hidden;
+  width: 128rpx;
+}
+
+.confirm-image {
+  height: 100%;
+  width: 100%;
+}
+
+.image-placeholder {
+  align-items: center;
+  color: #929995;
+  display: flex;
+  font-size: 11px;
+  height: 100%;
+  justify-content: center;
+  width: 100%;
+}
+
+.confirm-item-content {
+  flex: 1;
+  margin-left: 22rpx;
+  min-width: 0;
+}
+
+.item-heading {
+  align-items: flex-start;
+  display: flex;
+  gap: 12rpx;
+  justify-content: space-between;
+}
+
+.item-name {
+  color: #252a27;
+  flex: 1;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.item-status {
+  background: #eceeed;
+  border-radius: 6rpx;
+  color: #6f7672;
+  flex-shrink: 0;
+  font-size: 10px;
+  padding: 4rpx 8rpx;
+}
+
+.item-description {
+  color: #858c88;
+  display: block;
+  font-size: 11px;
+  line-height: 1.5;
+  margin-top: 6rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.item-unit-price {
+  color: #7a817d;
+  display: block;
+  font-size: 12px;
+  margin-top: 8rpx;
+}
+
+.item-footer {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16rpx;
+}
+
+.item-subtotal {
+  color: #c53f2a;
+  flex: 1;
+  font-size: 13px;
+  font-weight: 600;
+  min-width: 0;
+}
+
+.quantity-control {
+  align-items: center;
+  display: flex;
+  flex: 0 0 168rpx;
+  height: 60rpx;
+  justify-content: flex-end;
+  width: 168rpx;
+}
+
+.quantity-button {
+  align-items: center;
+  border-radius: 50%;
+  display: flex;
+  flex: 0 0 52rpx;
+  font-size: 19px;
+  height: 52rpx;
+  justify-content: center;
+  line-height: 1;
+  margin: 0;
+  padding: 0 0 4rpx;
+  width: 52rpx;
+}
+
+.quantity-minus {
+  background: #ffffff;
+  border: 2rpx solid #d8dcd9;
+  color: #4c5450;
+}
+
+.quantity-plus {
+  background: #d84a32;
+  color: #ffffff;
+}
+
+.quantity-plus[disabled] {
+  background: #d4d7d5;
+  color: #ffffff;
+}
+
+.quantity-value {
+  flex: 0 0 52rpx;
+  font-size: 14px;
+  text-align: center;
+  width: 52rpx;
+}
+
+.item-unavailable .confirm-image-wrap,
+.item-unavailable .item-name,
+.item-unavailable .item-description,
+.item-unavailable .item-unit-price,
+.item-unavailable .item-subtotal {
+  opacity: 0.5;
+}
+
+.remove-command {
+  align-items: center;
+  background: #ffffff;
+  border: 1rpx solid #b9bfbb;
+  border-radius: 8rpx;
+  color: #555d58;
+  display: flex;
+  flex: 0 0 112rpx;
+  font-size: 12px;
+  height: 52rpx;
+  justify-content: center;
+  line-height: 1;
+  margin: 0;
+  padding: 0;
+  width: 112rpx;
+}
+
+.form-section {
+  padding-bottom: 32rpx;
+}
+
+.table-row {
+  align-items: center;
+  border-bottom: 1rpx solid #eceeed;
+  display: flex;
+  min-height: 104rpx;
+}
+
+.field-label {
+  color: #303633;
+  flex-shrink: 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.table-picker {
+  flex: 1;
+  margin-left: 32rpx;
+  min-width: 0;
+}
+
+.picker-value {
+  color: #252a27;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  padding: 24rpx 0;
+  text-align: right;
+}
+
+.picker-placeholder {
+  color: #969d99;
+}
+
+.remark-field {
+  padding-top: 28rpx;
+}
+
+.remark-heading {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.remark-count {
+  color: #858c88;
+  font-size: 12px;
+}
+
+.remark-input {
+  background: #f5f6f5;
+  border-radius: 8rpx;
+  box-sizing: border-box;
+  font-size: 14px;
+  height: 160rpx;
+  line-height: 1.6;
+  margin-top: 20rpx;
+  padding: 20rpx;
+  width: 100%;
+}
+
+.textarea-placeholder {
+  color: #a0a6a2;
+}
+
+.stage-note {
+  color: #7a817d;
+  font-size: 12px;
+  line-height: 1.5;
+  padding: 24rpx 28rpx;
+  text-align: center;
+}
+
+.confirm-bar {
+  align-items: center;
+  background: #ffffff;
+  border-top: 1rpx solid #e7eae8;
+  bottom: 0;
+  display: flex;
+  left: 0;
+  padding: 16rpx 24rpx calc(16rpx + env(safe-area-inset-bottom));
+  position: fixed;
+  right: 0;
+  z-index: 10;
+}
+
+.amount-summary {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.amount-label {
+  color: #6f7672;
+  font-size: 11px;
+}
+
+.amount-value {
+  color: #c53f2a;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.submit-command {
+  align-items: center;
+  background: #d4d7d5;
+  border-radius: 12rpx;
+  color: #ffffff;
+  display: flex;
+  flex: 0 0 232rpx;
+  flex-direction: column;
+  font-size: 14px;
+  height: 88rpx;
+  justify-content: center;
+  line-height: 1.25;
+  margin: 0 0 0 20rpx;
+  padding: 0;
+  width: 232rpx;
+}
+
+.submit-command[disabled] {
+  background: #d4d7d5;
+  color: #ffffff;
+}
+
+.submit-stage {
+  font-size: 10px;
+  font-weight: 400;
+  margin-top: 4rpx;
+}
+
+.state-page {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  padding: 220rpx 48rpx 80rpx;
+  text-align: center;
+}
+
+.state-title {
+  color: #303633;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.state-description {
+  color: #7a817d;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 16rpx;
+}
+
+.state-command {
+  margin-top: 36rpx;
+  min-width: 220rpx;
+}

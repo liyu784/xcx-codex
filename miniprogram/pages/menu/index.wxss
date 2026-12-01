@@ -1,12 +1,378 @@
-.initial-page {
-  align-items: center;
-  display: flex;
-  justify-content: center;
-  min-height: 60vh;
+.menu-page {
+  min-height: 100vh;
+  padding-bottom: 160rpx;
 }
 
-.initial-title {
-  font-size: 36rpx;
+.store-header {
+  background: #242826;
+  color: #ffffff;
+  padding: 36rpx 28rpx 32rpx;
+}
+
+.store-heading {
+  align-items: center;
+  display: flex;
+  gap: 20rpx;
+  justify-content: space-between;
+}
+
+.store-name {
+  flex: 1;
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.35;
+  min-width: 0;
+}
+
+.store-status {
+  border: 1rpx solid currentColor;
+  border-radius: 8rpx;
+  flex-shrink: 0;
+  font-size: 12px;
+  line-height: 1;
+  padding: 10rpx 12rpx;
+}
+
+.status-open {
+  color: #83d8ae;
+}
+
+.status-closed {
+  color: #f2aaa0;
+}
+
+.store-notice {
+  color: #e2e6e3;
+  display: block;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 18rpx;
+}
+
+.cart-warning {
+  align-items: center;
+  background: #fff0ec;
+  color: #9e3626;
+  display: flex;
+  font-size: 13px;
+  justify-content: space-between;
+  line-height: 1.5;
+  padding: 20rpx 28rpx;
+}
+
+.warning-link {
+  flex-shrink: 0;
+  font-weight: 600;
+  margin-left: 20rpx;
+}
+
+.category-wrap {
+  background: #ffffff;
+  border-bottom: 1rpx solid #eceeed;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.category-scroll {
+  white-space: nowrap;
+  width: 100%;
+}
+
+.category-list {
+  display: inline-flex;
+  min-width: 100%;
+  padding: 0 16rpx;
+}
+
+.category-tab {
+  align-items: center;
+  border-bottom: 4rpx solid transparent;
+  color: #646b67;
+  display: inline-flex;
+  font-size: 14px;
+  justify-content: center;
+  min-height: 88rpx;
+  padding: 0 20rpx;
+}
+
+.category-active {
+  border-bottom-color: #d84a32;
+  color: #202422;
   font-weight: 600;
 }
 
+.category-count {
+  align-items: center;
+  background: #d84a32;
+  border-radius: 20rpx;
+  color: #ffffff;
+  display: inline-flex;
+  font-size: 10px;
+  height: 30rpx;
+  justify-content: center;
+  margin-left: 8rpx;
+  min-width: 30rpx;
+  padding: 0 6rpx;
+}
+
+.dish-list {
+  background: #ffffff;
+  padding: 0 28rpx;
+}
+
+.dish-row {
+  border-bottom: 1rpx solid #eceeed;
+  display: flex;
+  min-height: 200rpx;
+  padding: 28rpx 0;
+}
+
+.dish-row:last-child {
+  border-bottom: 0;
+}
+
+.dish-image-wrap {
+  background: #eef0ed;
+  border-radius: 12rpx;
+  flex: 0 0 152rpx;
+  height: 152rpx;
+  overflow: hidden;
+  position: relative;
+  width: 152rpx;
+}
+
+.dish-image {
+  height: 100%;
+  width: 100%;
+}
+
+.image-placeholder {
+  align-items: center;
+  color: #929995;
+  display: flex;
+  font-size: 12px;
+  height: 100%;
+  justify-content: center;
+  width: 100%;
+}
+
+.sold-out-mask {
+  align-items: center;
+  background: rgba(32, 34, 33, 0.68);
+  bottom: 0;
+  color: #ffffff;
+  display: flex;
+  font-size: 12px;
+  height: 44rpx;
+  justify-content: center;
+  left: 0;
+  position: absolute;
+  right: 0;
+}
+
+.dish-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  margin-left: 24rpx;
+  min-width: 0;
+}
+
+.dish-name {
+  color: #202422;
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.dish-description {
+  color: #858c88;
+  display: block;
+  font-size: 12px;
+  line-height: 1.5;
+  margin-top: 8rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dish-bottom {
+  align-items: center;
+  display: flex;
+  gap: 12rpx;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 16rpx;
+}
+
+.dish-price {
+  color: #c53f2a;
+  flex: 1;
+  font-size: 18px;
+  font-weight: 600;
+  min-width: 0;
+}
+
+.currency {
+  font-size: 12px;
+  margin-right: 4rpx;
+}
+
+.quantity-control {
+  align-items: center;
+  display: flex;
+  flex: 0 0 168rpx;
+  height: 64rpx;
+  justify-content: flex-end;
+  width: 168rpx;
+}
+
+.quantity-button {
+  align-items: center;
+  border-radius: 50%;
+  display: flex;
+  flex: 0 0 56rpx;
+  font-size: 21px;
+  font-weight: 400;
+  height: 56rpx;
+  justify-content: center;
+  line-height: 1;
+  margin: 0;
+  padding: 0 0 4rpx;
+  width: 56rpx;
+}
+
+.quantity-minus {
+  background: #ffffff;
+  border: 2rpx solid #d8dcd9;
+  color: #4c5450;
+}
+
+.quantity-plus {
+  background: #d84a32;
+  color: #ffffff;
+}
+
+.quantity-plus[disabled] {
+  background: #d4d7d5;
+  color: #ffffff;
+}
+
+.quantity-value {
+  color: #202422;
+  flex: 0 0 52rpx;
+  font-size: 15px;
+  text-align: center;
+  width: 52rpx;
+}
+
+.dish-sold-out .dish-image,
+.dish-sold-out .image-placeholder,
+.dish-sold-out .dish-info {
+  opacity: 0.52;
+}
+
+.dish-sold-out .sold-out-mask {
+  opacity: 1;
+}
+
+.category-empty {
+  color: #858c88;
+  font-size: 13px;
+  padding: 100rpx 0;
+  text-align: center;
+}
+
+.cart-bar {
+  align-items: center;
+  background: #ffffff;
+  border-top: 1rpx solid #e7eae8;
+  bottom: 0;
+  display: flex;
+  left: 0;
+  padding: 18rpx 24rpx calc(18rpx + env(safe-area-inset-bottom));
+  position: fixed;
+  right: 0;
+  z-index: 10;
+}
+
+.cart-summary {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.cart-quantity {
+  color: #6f7672;
+  font-size: 12px;
+}
+
+.cart-total {
+  color: #202422;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.cart-total-note {
+  color: #a14b3c;
+  font-size: 11px;
+}
+
+.confirm-command {
+  align-items: center;
+  background: #d84a32;
+  border-radius: 12rpx;
+  color: #ffffff;
+  display: flex;
+  flex: 0 0 200rpx;
+  font-size: 15px;
+  font-weight: 600;
+  height: 80rpx;
+  justify-content: center;
+  line-height: 1.3;
+  margin: 0 0 0 20rpx;
+  padding: 0;
+  width: 200rpx;
+}
+
+.confirm-command[disabled] {
+  background: #d4d7d5;
+  color: #ffffff;
+}
+
+.state-page {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  padding: 220rpx 48rpx 80rpx;
+  text-align: center;
+}
+
+.state-with-header {
+  padding-top: 140rpx;
+}
+
+.state-title {
+  color: #303633;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.state-description {
+  color: #7a817d;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 16rpx;
+  overflow-wrap: anywhere;
+}
+
+.state-command {
+  margin-top: 36rpx;
+  min-width: 220rpx;
+}

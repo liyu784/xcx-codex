@@ -2,6 +2,34 @@ page {
   background: #f6f7f8;
   color: #202124;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 28rpx;
+  font-size: 14px;
+  letter-spacing: 0;
 }
 
+button {
+  font-family: inherit;
+  letter-spacing: 0;
+}
+
+button::after {
+  border: 0;
+}
+
+.primary-command {
+  align-items: center;
+  background: #d84a32;
+  border-radius: 12rpx;
+  color: #ffffff;
+  display: flex;
+  font-size: 15px;
+  font-weight: 600;
+  height: 88rpx;
+  justify-content: center;
+  line-height: 1.4;
+  padding: 0 32rpx;
+}
+
+.primary-command[disabled] {
+  background: #c9cdd0;
+  color: #ffffff;
+}

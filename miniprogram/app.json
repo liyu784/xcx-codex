@@ -1,6 +1,7 @@
 {
   "pages": [
-    "pages/menu/index"
+    "pages/menu/index",
+    "pages/order/confirm/index"
   ],
   "window": {
     "navigationBarTitleText": "微信点单",
@@ -11,4 +12,3 @@
   "style": "v2",
   "sitemapLocation": "sitemap.json"
 }
-

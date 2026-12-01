@@ -1,4 +1,115 @@
-<view class="initial-page">
-  <text class="initial-title">微信点单</text>
-</view>
+<view class="menu-page">
+  <view wx:if="{{loading && !hasMenu}}" class="state-page">
+    <text class="state-title">正在加载菜单</text>
+    <text class="state-description">请稍候</text>
+  </view>
 
+  <view wx:elif="{{!hasMenu}}" class="state-page">
+    <text class="state-title">菜单加载失败</text>
+    <text class="state-description">{{loadError}}</text>
+    <button class="primary-command state-command" bindtap="loadMenu">重新加载</button>
+  </view>
+
+  <block wx:else>
+    <view class="store-header">
+      <view class="store-heading">
+        <text class="store-name">{{store.storeName}}</text>
+        <text class="store-status {{store.isOpen ? 'status-open' : 'status-closed'}}">
+          {{store.isOpen ? '营业中' : '已打烊'}}
+        </text>
+      </view>
+      <text wx:if="{{store.notice}}" class="store-notice">{{store.notice}}</text>
+    </view>
+
+    <view wx:if="{{unavailableCount > 0}}" class="cart-warning" bindtap="onOpenConfirm">
+      <text>购物车中有 {{unavailableCount}} 项菜品已售罄或下架</text>
+      <text class="warning-link">去处理</text>
+    </view>
+
+    <view wx:if="{{!hasMenuContent}}" class="state-page state-with-header">
+      <text class="state-title">暂无可点菜品</text>
+      <text class="state-description">请稍后刷新查看</text>
+      <button class="primary-command state-command" bindtap="loadMenu">刷新菜单</button>
+    </view>
+
+    <block wx:else>
+      <view class="category-wrap">
+        <scroll-view scroll-x class="category-scroll" enhanced show-scrollbar="{{false}}">
+          <view class="category-list">
+            <view
+              wx:for="{{categories}}"
+              wx:key="_id"
+              class="category-tab {{activeCategoryId === item._id ? 'category-active' : ''}}"
+              data-id="{{item._id}}"
+              bindtap="onSelectCategory"
+            >
+              <text>{{item.name}}</text>
+              <text wx:if="{{item.quantity > 0}}" class="category-count">{{item.quantity}}</text>
+            </view>
+          </view>
+        </scroll-view>
+      </view>
+
+      <view class="dish-list">
+        <view
+          wx:for="{{visibleItems}}"
+          wx:key="_id"
+          class="dish-row {{item.soldOut ? 'dish-sold-out' : ''}}"
+        >
+          <view class="dish-image-wrap">
+            <image
+              wx:if="{{item.imageFileId && !item.imageFailed}}"
+              class="dish-image"
+              src="{{item.imageFileId}}"
+              mode="aspectFill"
+              lazy-load
+              data-id="{{item._id}}"
+              binderror="onImageError"
+            />
+            <view wx:else class="image-placeholder">
+              <text>暂无图片</text>
+            </view>
+            <view wx:if="{{item.soldOut}}" class="sold-out-mask">已售罄</view>
+          </view>
+
+          <view class="dish-info">
+            <text class="dish-name">{{item.name}}</text>
+            <text class="dish-description">{{item.description}}</text>
+            <view class="dish-bottom">
+              <text class="dish-price"><text class="currency">¥</text>{{item.priceText}}</text>
+              <view class="quantity-control">
+                <button
+                  wx:if="{{item.quantity > 0}}"
+                  class="quantity-button quantity-minus"
+                  aria-label="减少 {{item.name}}"
+                  data-id="{{item._id}}"
+                  bindtap="onDecrease"
+                >−</button>
+                <text wx:if="{{item.quantity > 0}}" class="quantity-value">{{item.quantity}}</text>
+                <button
+                  class="quantity-button quantity-plus"
+                  aria-label="增加 {{item.name}}"
+                  disabled="{{item.soldOut}}"
+                  data-id="{{item._id}}"
+                  bindtap="onIncrease"
+                >+</button>
+              </view>
+            </view>
+          </view>
+        </view>
+        <view wx:if="{{visibleItems.length === 0}}" class="category-empty">该分类暂无菜品</view>
+      </view>
+
+      <view class="cart-bar">
+        <view class="cart-summary">
+          <text class="cart-quantity">已选 {{totalQuantity}} 件</text>
+          <text class="cart-total">¥{{totalAmountText}}</text>
+          <text wx:if="{{unavailableCount > 0}}" class="cart-total-note">不含失效菜品</text>
+        </view>
+        <button class="confirm-command" disabled="{{totalQuantity === 0}}" bindtap="onOpenConfirm">
+          确认订单
+        </button>
+      </view>
+    </block>
+  </block>
+</view>
